@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAM 2027 济州大会 · 统合日程</title>
+<style>
+:root{
+  --bg:#0b0b0d; --surface:#141418; --surface-2:#1c1c22; --line:#2c2c34; --hair:#22222a;
+  --ink:#f5f5f7; --ink-2:#d2d2da; --muted:#8e8e9a;
+  --accent:#d4343c; --accent-soft:rgba(212,52,60,.14); --gold:#c9a45c; --gold-soft:rgba(201,164,92,.14);
+  --c-meet:#5b8def; --c-meal:#d4a24c; --c-move:#7a7a88; --c-act:#4fb38a; --c-party:#d4343c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+nav.top .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;height:52px}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top .brand{font-weight:800;letter-spacing:.08em;font-size:13px;margin-right:16px;white-space:nowrap}
+nav.top .brand b{color:var(--accent)}
+nav.top a{text-decoration:none;color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+nav.top a:hover{color:var(--ink);background:var(--surface)}
+
+/* hero */
+.hero{padding:88px 0 64px;border-bottom:1px solid var(--hair);background:radial-gradient(1200px 500px at 85% -10%,rgba(212,52,60,.18),transparent 60%),radial-gradient(800px 400px at 0% 120%,rgba(201,164,92,.10),transparent 60%)}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.05;margin:14px 0 10px;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--accent)}
+.hero .sub{font-size:18px;color:var(--ink-2);max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:44px}
+.kpi{background:var(--surface);padding:22px 22px 20px}
+.kpi .n{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .n small{font-size:16px;color:var(--muted);font-weight:600;margin-left:4px}
+.kpi .l{font-size:13px;color:var(--ink-2);margin-top:10px;font-weight:600}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:4px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--hair)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-h .no{font-size:13px;color:var(--accent);font-weight:800;letter-spacing:.1em}
+h2{font-size:30px;margin:0;font-weight:800;letter-spacing:-.005em}
+.lede{color:var(--muted);margin:4px 0 28px}
+h3{font-size:17px;margin:0 0 10px;font-weight:700}
+
+.grid{display:grid;gap:16px}.grid>*,.cols>*{min-width:0}.g5{grid-template-columns:repeat(5,1fr)}@media(max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){.g5{grid-template-columns:1fr}}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.card p{margin:0;color:var(--ink-2)}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2)}
+.card li{margin:3px 0}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0;white-space:nowrap}
+.pill.red{border-color:rgba(212,52,60,.5);color:#ff9a9f;background:var(--accent-soft)}
+.pill.gold{border-color:rgba(201,164,92,.5);color:#e8cf9b;background:var(--gold-soft)}
+.note{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 8px 8px 0;color:var(--ink-2);margin-top:16px;font-size:14px}
+.note.red{border-color:var(--accent);background:var(--accent-soft)}
+
+/* map */
+.map{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:300px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:inherit}
+
+/* venue */
+.floor{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:10px}
+.room{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.room .rn{font-weight:800;font-size:18px}
+.room .rs{font-size:12px;color:var(--muted)}
+.room .ru{font-size:13px;color:var(--ink-2);margin-top:8px}
+.room.big{grid-row:span 2;border-color:rgba(212,52,60,.45);background:linear-gradient(180deg,rgba(212,52,60,.10),var(--surface-2))}
+.rooms5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+@media(max-width:860px){.floor{grid-template-columns:1fr}.room.big{grid-row:auto}.rooms5{grid-template-columns:repeat(2,1fr)}}
+
+/* gantt */
+.gantt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;overflow-x:auto}
+.gantt-inner{min-width:860px}
+.g-axis,.g-row{display:grid;grid-template-columns:150px 1fr;align-items:center}
+.g-axis .ticks{position:relative;height:22px}
+.g-axis .ticks span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.g-row{min-height:46px;border-top:1px solid var(--hair)}
+.g-row .lab{font-size:13px;font-weight:700;padding-right:10px;line-height:1.3}
+.g-row .lab small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.g-row .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/14 - 1px),var(--hair) calc(100%/14 - 1px),var(--hair) calc(100%/14))}
+.bar{position:absolute;top:3px;height:24px;border-radius:5px;font-size:11px;line-height:24px;padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:600}
+.bar.meet{background:var(--c-meet)}.bar.meal{background:var(--c-meal);color:#1a1205}.bar.move{background:var(--c-move)}.bar.act{background:var(--c-act);color:#04140d}.bar.party{background:var(--c-party)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:10px 16px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left;line-height:1.3}
+.tab small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+.tab[aria-selected=true] small{color:#55555f}
+.panel{display:none}.panel.on{display:block}
+.day-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px}
+.day-h h3{font-size:22px;margin:0}
+.day-h p{margin:4px 0 0;color:var(--muted)}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:12px 0;border-top:1px solid var(--hair);position:relative}
+.tl li:first-child{border-top:0}
+.tl .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--ink)}
+.tl .t small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.tl .w{font-weight:700}
+.tl .x{color:var(--muted);font-size:14px}
+.tl .loc{font-size:12px;color:var(--gold);font-weight:600;margin-left:8px}
+.tl li.hl .w{color:#ff9a9f}
+@media(max-width:640px){.tl li{grid-template-columns:76px 1fr;gap:10px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+/* toggle */
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{appearance:none;border:0;background:transparent;color:var(--ink-2);font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.plan{display:none}.plan.on{display:block}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-top:1px solid var(--hair);vertical-align:top}
+thead th{border-top:0;font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--surface-2);white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.new td{background:var(--accent-soft)}
+tr.cut td{color:var(--muted);text-decoration:line-through}
+.pill.tbd{border-color:rgba(224,160,48,.6);color:#ffcf70;background:rgba(224,160,48,.14)}
+tr.tbd td{background:rgba(224,160,48,.08)}
+.note.tbd{border-color:#e0a030;background:rgba(224,160,48,.10)}
+.est{font-size:11px;color:#ffcf70;border:1px dashed rgba(224,160,48,.6);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.opt-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.opt-h .pr{font-weight:800;font-size:20px;color:var(--gold)}
+td .pill{margin:0}
+.rot td{text-align:center}.rot td:first-child{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rot .c1{background:rgba(79,179,138,.16)}.rot .c2{background:rgba(91,141,239,.16)}.rot .c3{background:rgba(201,164,92,.14)}
+
+/* check list */
+.checks{counter-reset:c;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.checks li{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 52px;position:relative}
+.checks li::before{counter-increment:c;content:counter(c,decimal-leading-zero);position:absolute;left:16px;top:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.checks b{display:block}
+.checks span{color:var(--muted);font-size:14px}
+.checks em{font-style:normal;font-size:11px;color:var(--gold);margin-left:6px}
+@media(max-width:760px){.checks{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:13px}
+footer b{color:var(--ink)}
+
+/* dashboard */
+#dash{background:linear-gradient(180deg,rgba(212,52,60,.06),transparent 40%)}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.dash-grid{grid-template-columns:1fr}}
+.dcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dcard.wait{border-top-color:var(--gold)}
+.dcard .q{font-weight:800;font-size:16px;line-height:1.35}
+.dcard .opts{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dcard .opts li{font-size:13px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--hair);border-radius:8px;padding:7px 10px}
+.dcard .opts li b{color:var(--ink)}
+.dcard .opts li.rec{border-color:rgba(201,164,92,.55)}
+.dcard .opts li.rec::after{content:"建议";float:right;font-size:11px;color:var(--gold);font-weight:700}
+.dcard .meta{font-size:12px;color:var(--muted);border-top:1px solid var(--hair);padding-top:8px;margin-top:auto}
+.dcard .meta b{color:var(--ink-2);font-weight:600}
+.status-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:860px){.mini{grid-template-columns:1fr}}
+.mini div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--ink-2)}
+.mini div b{color:var(--ink);margin-right:6px}
+
+/* quote */
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qest{color:#9fd6bd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fix{color:#e8cf9b;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.estmark{display:inline-block;font-size:10px;font-weight:800;color:#04140d;background:var(--c-act);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.warn{display:inline-block;font-size:11px;color:#ff9a9f;margin-top:4px}
+tr.sub td{background:var(--surface-2);font-weight:700}
+tr.tot td{background:var(--accent-soft);font-weight:800;font-size:15px}
+tr.grp td{background:var(--surface-2);color:var(--muted);font-size:12px;letter-spacing:.06em;font-weight:700}
+td small{color:var(--muted);font-size:12px}
+body.hide-est .estcol{display:none}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+nav.top .btn{margin-left:auto;padding:5px 12px;white-space:nowrap}
+
+/* risk */
+.lvl{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.lvl.h{background:var(--accent)}.lvl.m{background:var(--gold)}.lvl.l{background:var(--c-act)}
+.sos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:860px){.sos{grid-template-columns:repeat(2,1fr)}}
+.sos div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.sos b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.sos span{font-size:12px;color:var(--muted)}
+
+@media print{
+  @page{size:A4;margin:12mm 10mm}
+  :root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f6;--line:#cfcfd6;--hair:#e2e2e8;--ink:#111;--ink-2:#333;--muted:#666;--accent-soft:#fdeced;--gold-soft:#faf3e4}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;color:#111;font-size:11.5px;line-height:1.5}
+  nav.top,.seg,.tabs,.no-print,.qbar .btn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 16px;background:none}
+  .hero h1{font-size:34px}
+  .hero h1 span{color:#b0202a}
+  .kpis{margin-top:16px}
+  .kpi .n{font-size:26px}
+  section{padding:18px 0;border-bottom:1px solid #ddd;break-before:auto}
+  #dash,#quote,#risk,#todo{break-before:page}
+  h2{font-size:20px}.lede{margin-bottom:12px}
+  .panel,.plan{display:block!important}
+  .panel{break-before:page}
+  .plan::before{content:attr(data-print);display:block;font-weight:800;margin:10px 0 6px;color:#b0202a}
+  .card,.dcard,.room,.tl li,tr,.checks li,.sos div,.mini div{break-inside:avoid}
+  .gantt{overflow:visible}.gantt-inner{min-width:0}
+  .tbl-wrap{overflow:visible;border-color:#bbb}
+  thead{display:table-header-group}
+  .pill.red{color:#b0202a}.pill.gold{color:#8a6a24}
+  .qest{color:#1f6e4d}.fix{color:#8a6a24}
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:1fr 1fr}
+  .map{padding:8px}
+  a{text-decoration:none}
+  footer{padding:16px 0}
+  #quote table,#risk table{font-size:10px}
+  #quote th,#quote td,#risk th,#risk td{padding:5px 6px}
+  #quote td:nth-child(2),#risk td:first-child{min-width:90px}
+  #quote table{table-layout:fixed}
+  #quote thead th{white-space:normal}
+  #quote thead th:nth-child(1){width:4%}#quote thead th:nth-child(2){width:13%}#quote thead th:nth-child(3){width:31%}#quote thead th:nth-child(4){width:7%}#quote thead th:nth-child(5){width:15%}#quote thead th:nth-child(6),#quote thead th:nth-child(7){width:15%}
+  #quote td,#quote .pill{white-space:normal!important}
+  .qest,.fix{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <div class="brand">DAM <b>2027</b> · 济州</div>
+  <a href="#dash" style="color:#ff9a9f">待决</a><a href="#overview">项目一览</a><a href="#space">空间关系</a><a href="#venue">会场配置</a><a href="#gantt">四天总览</a><a href="#days">每日日程</a><a href="#shuttle">接驳</a><a href="#staff">人员</a><a href="#food">餐饮与物料</a><a href="#confirm1201">12/1 待确认</a><a href="#quote">报价框架</a><a href="#risk">预案</a><a href="#todo">待确认</a><button class="btn" type="button" onclick="window.print()">打印 / PDF</button>
+</div></nav>
+
+<header class="hero" id="overview"><div class="wrap">
+  <div class="eyebrow">Event Integrated Schedule · 2027.01.24 – 01.27</div>
+  <h1>DAM 2027<br><span>济州大会</span> 统合日程</h1>
+  <p class="sub">一个会场、两家酒店、四天。整合日程模拟提案与 1/26 下午团建 · 年度晚宴两套方案，作为一份完整的执行底稿。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n">4<small>天</small></div><div class="l">1/24（日）– 1/27（三）</div><div class="d">抵达 · 大会 · 分组 · 返程</div></div>
+    <div class="kpi"><div class="n">180<small>+</small></div><div class="l">DAM 经销商年度大会</div><div class="d">全体大会与颁奖晚宴按 200 席布置</div></div>
+    <div class="kpi"><div class="n">120<small>人</small></div><div class="l">济州布英酒店 · 70 间</div><div class="d">与 ICC 相邻 · 1/26 返程</div></div>
+    <div class="kpi"><div class="n">60<small>人</small></div><div class="l">济州乐天酒店 · 40 间</div><div class="d">FGC 年会嘉宾 · 1/27 返程</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><span class="tag">DAM · 180+ 人</span><p>1/24 晚 投资人晚宴（约 25 人）<br>1/25 投资人会议 → 投资人午宴 → 全体大会 → 颁奖晚宴<br>1/26 上午分组研讨会 5 组，自助午餐后 120 人返程</p></div>
+    <div class="card"><span class="tag">FGC Annual Day · 60 人</span><p>1/26 下午团建（方案 A / B）→ 思索之苑韩服赏园 · 拜年礼 → 庭园包场年度晚宴<br>1/27 上午自乐天酒店送机</p></div>
+  </div>
+</div></header>
+
+<section id="dash"><div class="wrap">
+  <div class="sec-h"><span class="no">00</span><h2>待决事项一览</h2></div>
+  <p class="lede">以下为影响报价与排车的关键事项（02 车辆已定，其余待决）。建议按此顺序确认；其余细项见 <a href="#todo">10 · 请贵方确认</a>。更新于 2026.12.01。</p>
+  <div class="status-row">
+    <span class="pill red">待贵方决定 · 3 项</span>
+    <span class="pill gold">待场地 / 供应商答复 · 5 处</span>
+    <span class="pill">已报价 · 车辆 4 天 ¥291,200、ICC 场地餐饮 ¥408,200、1/26 两方案 ¥233,046 / ¥226,490、年度晚宴 ¥800／人</span>
+  </div>
+  <div class="dash-grid">
+    <div class="dcard">
+      <span class="tag">01 · 1/26 下午团建</span>
+      <div class="q">方案 A 还是方案 B？</div>
+      <ul class="opts">
+        <li><b>A · 9.81 Park</b>　重力赛车 + 激光对战 + 碰碰车；车程约 40 分钟，户外约一半</li>
+        <li class="rec"><b>B · Running Man + 柑橘卡丁车</b>　离 ICC 5 分钟，主活动全程室内，冬季风险小</li>
+      </ul>
+      <div class="meta"><b>报价：</b>A ¥233,046 · B ¥226,490（已报价合计，差 ¥6,556）<br><b>影响：</b>出发时间、天气预案；两处档期待最终确认</div>
+    </div>
+    <div class="dcard wait">
+      <span class="tag">02 · 接驳车辆 · 已定</span>
+      <div class="q">大巴 4 辆 + 小车 12 辆（三款各 3 + 1 辆），4 天预算 ¥291,200</div>
+      <ul class="opts">
+        <li style="border-style:dashed"><b>大巴 · 乐天 2 辆 + 布英 2 辆</b>　45 座，¥5,000／辆·日 → ¥20,000／日（单价参照 1/26 方案）</li>
+        <li><b>奔驰 Sprinter × 4</b>　¥6,000／辆·日 → ¥24,000／日</li>
+        <li><b>丰田 Alphard × 4</b>　¥4,600／辆·日 → ¥18,400／日</li>
+        <li><b>捷尼赛思 G90 × 4</b>　¥2,600／辆·日 → ¥10,400／日</li>
+      </ul>
+      <div class="meta"><b>说明：</b>小车均为 9 座 · 12 小时，超时 ¥500／小时<br><b>每日合计：</b>大巴 ¥20,000 + 小车 ¥52,800 = ¥72,800<br><b>预算：</b>全部车辆 1/24–1/27 共 4 天 × 12 小时 = <b>¥291,200</b>（1/26 下午用车已含在内，不重复计）</div>
+    </div>
+    <div class="dcard">
+      <span class="tag">03 · 晚宴场地</span>
+      <div class="q">1/26 年度晚宴与 1/24 投资人晚宴在哪里？</div>
+      <ul class="opts">
+        <li class="rec"><b>1/26 年度晚宴 · 思索之苑</b>　Beyond the Table 包场；退路为 ICC 汉拿厅（ICC 原报价 180 人 ¥211,500）</li>
+        <li><b>1/24 投资人晚宴 · 约 25 人 · 3 选 1</b>　抵达日欢迎晚餐：韩式定食（约 ¥400–500／人）· 韩式烤肉（待询）· 乐天酒店餐厅（¥650，经代理 ¥715／人，无需接驳）</li>
+      </ul>
+      <div class="meta"><b>待答复：</b>思索之苑档期、包场费、用场至 21:15、外部餐饮进场；两家餐厅 25 人包间 12/1 确认</div>
+    </div>
+    <div class="dcard">
+      <span class="tag">04 · 年度晚宴形式</span>
+      <div class="q">自助还是套餐？含不含酒水？</div>
+      <ul class="opts">
+        <li><b>自助</b>　现切现烤档口，走动多、气氛活，适合边吃边看演出</li>
+        <li class="rec"><b>套餐（位上）</b>　流程好控时，抽奖与颁奖环节多时更稳</li>
+      </ul>
+      <div class="meta"><b>影响：</b>报价第 8 项，预算 ¥800／人 × 60 = ¥48,000<br><b>同时需定：</b>酒水、演出选 1–3 段</div>
+    </div>
+  </div>
+  <div class="mini">
+    <div><b>花艺</b>圆桌 ¥500／个（估），12/1 打样，效果以打样为准</div>
+    <div><b>主持人</b>候选 A、B 或双主持，负责哪几场</div>
+    <div><b>奖品 · 伴手礼</b>奖品由哪方准备；伴手礼款式与每份预算</div>
+  </div>
+</div></section>
+
+
+<section id="space"><div class="wrap">
+  <div class="sec-h"><span class="no">01</span><h2>空间关系</h2></div>
+  <p class="lede">会场与两家酒店都在中文旅游区内；1/26 下午 FGC 团队另走两处外部场地。示意图，非实际比例。</p>
+  <div class="map">
+    <svg viewBox="0 0 1000 360" role="img" aria-label="ICC、布英、乐天、机场、团建场地与思索之苑的相对位置">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8e8e9a"/></marker></defs>
+      <!-- airport -->
+      <line x1="170" y1="70" x2="560" y2="215" stroke="#3a3a44" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="330" y="125" fill="#8e8e9a" font-size="13">车程约 1 小时</text>
+      <circle cx="150" cy="62" r="26" fill="#1c1c22" stroke="#8e8e9a"/><text x="150" y="67" fill="#f5f5f7" font-size="13" text-anchor="middle" font-weight="700">机场</text>
+      <text x="150" y="108" fill="#8e8e9a" font-size="12" text-anchor="middle">济州国际机场</text>
+      <!-- 1/26 afternoon venues -->
+      <circle cx="320" cy="290" r="24" fill="#1c1c22" stroke="#4fb38a"/><text x="320" y="295" fill="#4fb38a" font-size="12" text-anchor="middle" font-weight="700">9.81</text>
+      <text x="320" y="333" fill="#8e8e9a" font-size="12" text-anchor="middle">9.81 Park · 涯月（方案 A）</text>
+      <circle cx="500" cy="300" r="22" fill="#1c1c22" stroke="#d4343c"/><text x="500" y="305" fill="#ff9a9f" font-size="12" text-anchor="middle" font-weight="700">思索</text>
+      <text x="500" y="340" fill="#8e8e9a" font-size="12" text-anchor="middle">思索之苑 · 翰京面</text>
+      <path d="M545 250 Q 430 250 342 285" fill="none" stroke="#4fb38a" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <text x="380" y="245" fill="#4fb38a" font-size="11">A：约 40 分钟</text>
+      <path d="M345 296 L 476 300" fill="none" stroke="#4fb38a" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <text x="380" y="318" fill="#4fb38a" font-size="11">约 30 分钟</text>
+      <path d="M560 262 Q 545 290 522 296" fill="none" stroke="#d4343c" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+      <text x="560" y="300" fill="#ff9a9f" font-size="11">B：约 40 分钟</text>
+      <!-- cluster -->
+      <rect x="540" y="150" width="420" height="140" rx="16" fill="rgba(201,164,92,.06)" stroke="rgba(201,164,92,.4)" stroke-dasharray="4 4"/>
+      <text x="556" y="174" fill="#c9a45c" font-size="12" font-weight="700">中文旅游区</text>
+      <rect x="570" y="190" width="120" height="64" rx="10" fill="#d4343c"/>
+      <text x="630" y="218" fill="#fff" font-size="15" text-anchor="middle" font-weight="800">ICC JEJU</text>
+      <text x="630" y="238" fill="#ffe3e5" font-size="11" text-anchor="middle">中文观光路 224 号</text>
+      <rect x="710" y="190" width="110" height="64" rx="10" fill="#1c1c22" stroke="#d2d2da"/>
+      <text x="765" y="216" fill="#f5f5f7" font-size="14" text-anchor="middle" font-weight="700">布英 · 120</text>
+      <text x="765" y="236" fill="#8e8e9a" font-size="11" text-anchor="middle">222 号 · 相邻</text>
+      <rect x="840" y="190" width="105" height="64" rx="10" fill="#1c1c22" stroke="#d2d2da"/>
+      <text x="892" y="216" fill="#f5f5f7" font-size="14" text-anchor="middle" font-weight="700">乐天 · 60</text>
+      <text x="892" y="236" fill="#8e8e9a" font-size="11" text-anchor="middle">车程约 5 分钟</text>
+      <circle cx="650" cy="276" r="5" fill="#d4343c"/><text x="662" y="280" fill="#ff9a9f" font-size="11">Running Man / 柑橘卡丁车（方案 B，约 5 分钟）</text>
+    </svg>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><span class="tag">布英 ↔ ICC · 相邻</span><p>门牌相连（222 号 / 224 号）。大巴 2 辆循环 2 趟送 120 人；步行动线待现场踩点确认，可作风雨以外的备用。</p></div>
+    <div class="card"><span class="tag">乐天 ↔ ICC · 约 5 分钟</span><p>大巴 2 辆 + 奔驰斯宾特 2 辆，一趟送完 60 人。VIP 与投资人用奔驰斯宾特先行。</p><p class="muted" style="margin-top:6px;font-size:13px">VIP 小车：Sprinter、埃尔法、G90 各 3 + 1 辆，见 <a href="#vipcar">车辆配置</a>。</p></div>
+  </div>
+</div></section>
+
+<section id="venue"><div class="wrap">
+  <div class="sec-h"><span class="no">02</span><h2>会场配置 · ICC JEJU</h2></div>
+  <p class="lede">会议活动全部在 3 层；唯一不在 3 层的是 1/25 投资人午宴（5F 海景厅）。</p>
+  <div class="floor">
+    <div class="room big"><div class="rn">汉拿厅 · 3F</div><div class="rs">643㎡ · 课桌式 500 · 宴会 350</div>
+      <div class="ru"><span class="pill gold">场租 1/24 ¥62,000 · 1/25 ¥52,000，投影 ¥6,500／天</span><br>1/24 讲者与技术彩排<br>1/25 全体大会 → 翻台 2 小时 → 颁奖晚宴<br><span class="muted"><s>1/26 年会晚宴</s> → 移至思索之苑</span></div>
+      <div class="ru" style="margin-top:12px"><span class="pill">LED 7.9 × 4.3 米</span><span class="pill">移动舞台 9.6 × 3.6 米</span><span class="pill">一个舞台用于大会与颁奖晚宴</span></div>
+    </div>
+    <div class="room"><div class="rn">Delizia</div><div class="rs">3F 餐厅 · 200 席</div><div class="ru">1/26 中午自助午餐</div></div>
+    <div class="room"><div class="rn">3F 大厅</div><div class="rs">签到与展示空间</div><div class="ru">签到 · 茶歇 · Mingle</div></div>
+    <div class="room"><div class="rn">5F 海景厅</div><div class="rs">私密圆桌</div><div class="ru">1/25 12:00 投资人午宴 · 30 人<br><span class="pill gold">¥700／人</span></div></div>
+    <div class="room"><div class="rn">303（303A + 303B 合并）</div><div class="rs">3F</div><div class="ru">1/25 09:00 投资人会议 · 20–30 人<br><span class="pill gold">半天 ¥3,700 + 投影 ¥900</span><br><span class="muted" style="font-size:12px">ICC 报价另含 VIP 室 1 间（半天 ¥4,600）；原方案为 2 间</span></div></div>
+  </div>
+  <div class="rooms5">
+    <div class="room"><div class="rn">300</div><div class="rs">78㎡ · 50 席</div><div class="ru">半天 ¥1,500 + 投影 ¥900 · 分组 1</div></div>
+    <div class="room"><div class="rn">301</div><div class="rs">109㎡ · 80 席</div><div class="ru">半天 ¥3,800 + 投影 ¥900 · 分组 2</div></div>
+    <div class="room"><div class="rn">302</div><div class="rs">109㎡ · 80 席</div><div class="ru">半天 ¥3,800 + 投影 ¥900 · 分组 3</div></div>
+    <div class="room"><div class="rn">303A</div><div class="rs">62㎡ · 50 席</div><div class="ru">半天 ¥1,850 + 投影 ¥900 · 分组 4</div></div>
+    <div class="room"><div class="rn">303B</div><div class="rs">63㎡ · 50 席</div><div class="ru">半天 ¥1,850 + 投影 ¥900 · 分组 5</div></div>
+  </div>
+  <div class="note red">原方案 1/26 13:00–17:00 汉拿厅节目彩排、五间彩排室、19:00–22:00 汉拿厅年会晚宴与 60 人西式套餐，在新方案中一并取消。</div>
+</div></section>
+
+<section id="gantt"><div class="wrap">
+  <div class="sec-h"><span class="no">03</span><h2>四天总览</h2></div>
+  <p class="lede">一张图看完四天。1/26 下午 FGC 行按方案 A（9.81 Park）绘制；方案 B 时间差异见下方每日日程。</p>
+  <div class="gantt"><div class="gantt-inner" id="ganttInner"></div></div>
+  <div class="legend"><span><i style="background:var(--c-meet)"></i>会议</span><span><i style="background:var(--c-meal)"></i>餐饮</span><span><i style="background:var(--c-party)"></i>晚宴</span><span><i style="background:var(--c-act)"></i>团建 · 文化 · 搭建彩排</span><span><i style="background:var(--c-move)"></i>交通与返程</span></div>
+</div></section>
+
+<section id="days"><div class="wrap">
+  <div class="sec-h"><span class="no">04</span><h2>每日日程</h2></div>
+  <p class="lede">按天切换。1/26 下午可切换方案 A / B 对比。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="d1">DAY 1 · 1/24（日）<small>抵达 · 搭建彩排</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="d2">DAY 2 · 1/25（一）<small>核心日 · 大会 · 颁奖晚宴</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="d3a">DAY 3 · 1/26 上午<small>分组研讨 · 布英返程</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="d3b">DAY 3 · 1/26 下午<small>FGC 团建 · 年度晚宴</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="d4">DAY 4 · 1/27（三）<small>送机</small></button>
+  </div>
+
+  <!-- DAY1 -->
+  <div class="panel on" id="d1">
+    <div class="day-h"><div><h3>抵达日：接机入住与搭建彩排并行</h3><p>两条动线同时进行</p></div></div>
+    <div class="cols">
+      <div class="card"><span class="tag">嘉宾动线</span>
+        <ul class="tl">
+          <li><div class="t">按航班</div><div><div class="w">济州机场 → 布英、乐天</div><div class="x">大巴 + 奔驰斯宾特，按航班分批；每车 1 名中文随车人员</div></div></li>
+          <li><div class="t">抵店</div><div><div class="w">两家酒店各设签到台</div><div class="x">房卡与活动资料一并发放，酒店欢迎</div></div></li>
+          <li class="hl"><div class="t">晚间<small>时间按航班定</small></div><div><div class="w">投资人晚宴 · 约 25 人<span class="pill tbd">三选一</span></div><div class="x">投资人抵达后的欢迎晚餐：韩式定食 / 韩式烤肉 / 乐天酒店内餐厅，见 <a href="#invdinner">三方案比较</a></div></div></li>
+          <li><div class="t">晚间</div><div><div class="w">其他嘉宾 · 休息 · 自由活动</div><div class="x">讲者按彩排时间表前往 ICC</div></div></li>
+        </ul>
+      </div>
+      <div class="card"><span class="tag">会场动线 · ICC JEJU</span>
+        <ul class="tl">
+          <li><div class="t">09:00</div><div><div class="w">搭建与设备进场</div><div class="x">舞台、LED、音响灯光安装调试；物料到场清点</div></div></li>
+          <li><div class="t">15:00<small>– 20:00</small></div><div><div class="w">讲者与技术彩排<span class="loc">汉拿厅</span></div><div class="x">画面、音视频与流程联调</div></div></li>
+          <li><div class="t">全天</div><div><div class="w">兼职 4 人（2 男 2 女）</div><div class="x">09:00–21:00 整理物料、协助彩排</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY2 -->
+  <div class="panel" id="d2">
+    <div class="day-h"><div><h3>核心日：五个环节，会议全在 3 层</h3><p>汉拿厅 2 小时翻台：课桌式 200 席改为晚宴圆桌</p></div></div>
+    <div class="grid g5" id="d2blocks"></div>
+    <h3 style="margin-top:32px">分钟级模拟 · 从酒店出发到晚宴散场</h3>
+    <div class="card">
+      <ul class="tl">
+        <li><div class="t">08:20</div><div><div class="w">乐天 → ICC · VIP 小车</div><div class="x">投资人会议嘉宾先行</div></div></li>
+        <li><div class="t">11:40</div><div><div class="w">布英 → ICC · VIP 小车</div><div class="x">先行人员</div></div></li>
+        <li><div class="t">12:00</div><div><div class="w">两家酒店大巴发车</div><div class="x">乐天大巴 2 辆 · 布英大巴 2 辆跑 2 趟</div></div></li>
+        <li><div class="t">12:15</div><div><div class="w">3F 大厅签到入场</div><div class="x">礼仪引导入座，12:55 前全员就位</div></div></li>
+        <li class="hl"><div class="t">13:00</div><div><div class="w">全体大会开始<span class="loc">汉拿厅</span></div><div class="x">200 席课桌式</div></div></li>
+        <li><div class="t">14:20</div><div><div class="w">茶歇 ① · 厅门口 10 分钟</div><div class="x">15:40 茶歇 ②，各 180 人份</div></div></li>
+        <li><div class="t">17:00</div><div><div class="w">大会结束 → 3F 大厅 Mingle</div><div class="x">汉拿厅清场，开始 2 小时翻台</div></div></li>
+        <li><div class="t">18:45</div><div><div class="w">翻台验收 · 灯光音视频复核</div><div class="x">确认后准备开门</div></div></li>
+        <li class="hl"><div class="t">19:00</div><div><div class="w">汉拿厅开门入座 · 颁奖晚宴</div><div class="x">200 人 · 西式按位上，礼仪按桌引导</div></div></li>
+        <li><div class="t">22:00</div><div><div class="w">散场 · ICC 正门发车</div><div class="x">乐天大巴 2 + 奔驰斯宾特 2 · 布英大巴 2 辆跑 2 趟</div></div></li>
+      </ul>
+    </div>
+    <div class="note">17:00 大会准时结束并清场，嘉宾移步 3F 大厅 Mingle；19:00 前完成摆台与灯光音视频复核，原厅开门入座。</div>
+    <div class="note">VIP 小车：Sprinter、埃尔法、G90 各 3 + 1 辆，共 12 辆，按嘉宾分配。</div>
+  </div>
+
+  <!-- DAY3 AM -->
+  <div class="panel" id="d3a">
+    <div class="day-h"><div><h3>五组同层研讨，午餐后 120 人返程</h3><p>3F · 09:00–12:00 · 茶歇 09:50、10:50</p></div></div>
+    <div class="rooms5" style="margin:0 0 16px">
+      <div class="room"><div class="rn">300</div><div class="rs">分组 1 · 50 席</div></div>
+      <div class="room"><div class="rn">301</div><div class="rs">分组 2 · 80 席</div></div>
+      <div class="room"><div class="rn">302</div><div class="rs">分组 3 · 80 席</div></div>
+      <div class="room"><div class="rn">303A</div><div class="rs">分组 4 · 50 席</div></div>
+      <div class="room"><div class="rn">303B</div><div class="rs">分组 5 · 50 席</div></div>
+    </div>
+    <div class="card">
+      <ul class="tl">
+        <li><div class="t">08:00</div><div><div class="w">布英退房 · 行李寄存前台</div><div class="x">建议会前办完，午后回来即取即走</div></div></li>
+        <li><div class="t">08:30</div><div><div class="w">乐天发车 · 08:40 布英发车</div><div class="x">乐天大巴 2 + 奔驰斯宾特 2 · 布英大巴 2 辆跑 2 趟</div></div></li>
+        <li class="hl"><div class="t">09:00</div><div><div class="w">分组研讨会 · 3F 五间</div><div class="x">每间门口茶歇 2 次，各 10 分钟</div></div></li>
+        <li><div class="t">12:00</div><div><div class="w">自助午餐<span class="loc">3F Delizia</span></div><div class="x">200 人，同层步行即到</div></div></li>
+        <li><div class="t">13:00</div><div><div class="w">布英 120 人：ICC → 布英 → 济州机场</div><div class="x">大巴 2 辆跑 2 趟回布英，再按航班分批送机</div></div></li>
+        <li><div class="t">12:45<small>/ 13:00</small></div><div><div class="w">FGC 60 人：出发前往下午团建场地</div><div class="x">方案 A 12:45 发车 · 方案 B 13:00 发车 → 见「1/26 下午」</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DAY3 PM -->
+  <div class="panel" id="d3b">
+    <div class="day-h">
+      <div><h3>FGC 新年团建与年度晚宴 · 约 60 人</h3><p>下午动起来，傍晚静下来，晚上热起来 · 4 组 × 15 人</p></div>
+      <div class="seg" role="group" aria-label="方案切换">
+        <button aria-pressed="true" data-plan="pa">方案 A · 9.81 Park</button>
+        <button aria-pressed="false" data-plan="pb">方案 B · Running Man + 柑橘卡丁车</button>
+      </div>
+    </div>
+
+    <div class="note red" style="margin:0 0 18px"><b>对原方案的三处调整：</b>① 年会晚宴移出 ICC（汉拿厅 19:00–22:00 与 60 人西式套餐取消，改在思索之苑）；② 原半日游与节目彩排取消（汉拿厅 13:00–17:00 与彩排室一并取消）；③ 接驳改为三段，车辆全天跟团。</div>
+
+    <div class="plan on" id="pa">
+      <div class="grid g3" style="margin-bottom:16px">
+        <div class="card"><span class="tag">场地 · 9.81 파크 제주</span><p>济州市涯月邑天德路 880-24。不用引擎、只靠重力加速度下坡的赛车主题乐园，Korea Unique Venue 入选场地，有企业团建项目与现场专员。</p><p class="muted" style="margin-top:6px;font-size:13px">营业 09:00–18:00</p></div>
+        <div class="card"><span class="tag">项目</span><ul><li><b>RACE 981</b> 户外重力赛车，App 记录圈速与行车视频</li><li><b>Pro Arena</b> 室内激光对战（Running Man 式对抗）</li><li><b>Ringo</b> 室内碰碰车</li><li><b>LAB 981</b> 室内大屏体感运动（雨雪备选）</li></ul></div>
+        <div class="card"><span class="tag">赛制</span><p>赛道区 55 分钟 ↔ 室内区 55 分钟，茶歇后交换。15:55 冠军赛：各组派最快 2 名车手，颁发团队冠军与个人最快圈速奖。</p><p class="muted" style="margin-top:6px;font-size:13px">雨雪大风：赛道区取消，改为 LAB 981 分组赛</p></div>
+      </div>
+      <div class="cols">
+        <div class="card"><span class="tag">全天流程 · 方案 A</span><ul class="tl" id="tlA"></ul></div>
+        <div>
+          <div class="card"><span class="tag">分组轮换 · 方案 A</span>
+            <div class="tbl-wrap" style="border:0"><table class="rot"><thead><tr><th>时间</th><th>A 组</th><th>B 组</th><th>C 组</th><th>D 组</th></tr></thead><tbody>
+              <tr><td>13:30–13:45</td><td colspan="4">开场 · 分组 · 安全说明</td></tr>
+              <tr><td>13:45–14:40</td><td class="c1">重力赛车</td><td class="c1">重力赛车</td><td class="c2">激光对战 + 碰碰车</td><td class="c2">激光对战 + 碰碰车</td></tr>
+              <tr><td>14:40–15:00</td><td colspan="4" class="c3">茶歇 · 热饮 + 轻食</td></tr>
+              <tr><td>15:00–15:55</td><td class="c2">激光对战 + 碰碰车</td><td class="c2">激光对战 + 碰碰车</td><td class="c1">重力赛车</td><td class="c1">重力赛车</td></tr>
+              <tr><td>15:55–16:15</td><td colspan="4">冠军赛 · 颁奖 · 合影</td></tr>
+              <tr><td>16:20</td><td colspan="4">乘车前往思索之苑</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="note">待场地答复：1/26 档期、60 人团体项目内容与报价、开场与颁奖空间、赛车每小时承载人数、身高与着装限制。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan" id="pb">
+      <div class="grid g3" style="margin-bottom:16px">
+        <div class="card"><span class="tag">场地 · 런닝맨 제주점</span><p>西归浦市中文观光路 42，中文旅游区内，离会场车程约 5 分钟。把《Running Man》玩法搬到线下的同名主题体验馆；柑橘卡丁车在同一园区，步行可达。</p><p class="muted" style="margin-top:6px;font-size:13px">体验馆 09:00–19:00（18:00 截止入场）· 卡丁车 09:00–18:00 · 20 人以上须直接预约</p></div>
+        <div class="card"><span class="tag">项目</span><ul><li><b>Running Man 任务赛</b> 室内 60 / 90 分钟场次，各关累积 R 积分</li><li><b>柑橘卡丁车</b> 户外平地赛道，柑橘造型，上手容易</li></ul></div>
+        <div class="card"><span class="tag">赛制</span><p>室内 60 分钟 ↔ 户外 + 休息区 60 分钟，中途交换。15:35 颁奖：团队冠军 + 个人 R 积分王 + 最快车手。</p><p class="muted" style="margin-top:6px;font-size:13px">雨雪大风：卡丁车取消，任务赛改 90 分钟场次</p></div>
+      </div>
+      <div class="cols">
+        <div class="card"><span class="tag">全天流程 · 方案 B</span><ul class="tl" id="tlB"></ul></div>
+        <div>
+          <div class="card"><span class="tag">分组轮换 · 方案 B</span>
+            <div class="tbl-wrap" style="border:0"><table class="rot"><thead><tr><th>时间</th><th>A 组</th><th>B 组</th><th>C 组</th><th>D 组</th></tr></thead><tbody>
+              <tr><td>13:10–13:25</td><td colspan="4">开场 · 分组 · 规则说明</td></tr>
+              <tr><td>13:25–14:25</td><td class="c2">Running Man 任务赛</td><td class="c2">Running Man 任务赛</td><td class="c1">卡丁车 + 茶歇</td><td class="c1">卡丁车 + 茶歇</td></tr>
+              <tr><td>14:25–14:35</td><td colspan="4" class="c3">换场</td></tr>
+              <tr><td>14:35–15:35</td><td class="c1">卡丁车 + 茶歇</td><td class="c1">卡丁车 + 茶歇</td><td class="c2">Running Man 任务赛</td><td class="c2">Running Man 任务赛</td></tr>
+              <tr><td>15:35–15:55</td><td colspan="4">颁奖 · 合影</td></tr>
+              <tr><td>16:00</td><td colspan="4">乘车前往思索之苑</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="note">待场地答复：1/26 档期、能否包场或分时段专用、同时入场人数上限、卡丁车数量与每趟时长、开场与颁奖空间、团体报价。</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px">傍晚与晚间 · 思索之苑（两方案共用）</h3>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="card"><span class="tag">场地 · 생각하는 정원</span><p>济州市翰京面绿茶盆栽路 675。园主用 60 年开垦的盆栽庭园，石墙、瀑布与莲池相间，多国政要到访过。冬季对外开放至 18:00，之后为我方专用。</p></div>
+      <div class="card"><span class="tag">使用空间</span><ul><li><b>户外庭园</b> 韩服赏园、拜年礼、合影</li><li><b>White Room</b> 室内 40 席：更衣与休息</li><li><b>Beyond the Table</b> 室内 150 席，投影、屏幕、基础音响：晚宴与演出</li></ul></div>
+      <div class="card"><span class="tag">韩服赏园</span><p>我方外调韩服 60 套，按名单预配男女款与尺码；套在便装外穿，另备暖宝宝。每组 1 名中文向导，礼仪讲师教新年大礼（세배），每人领福袋（복주머니）。</p></div>
+    </div>
+    <div class="cols">
+      <div class="card"><span class="tag">年度晚宴流程 · 19:00–21:15</span>
+        <ul class="tl">
+          <li class="hl"><div class="t">19:00</div><div><div class="w">开场演出 · 入席</div><div class="x">韩国传统打击乐：四物农乐（사물놀이）或乱打，约 10 分钟</div></div></li>
+          <li><div class="t">19:15</div><div><div class="w">用餐</div><div class="x">背景：融合国乐（伽倻琴、奚琴），可换爵士或弦乐小组</div></div></li>
+          <li><div class="t">19:50</div><div><div class="w">抽奖</div></div></li>
+          <li><div class="t">20:10</div><div><div class="w">颁奖</div></div></li>
+          <li class="hl"><div class="t">20:30</div><div><div class="w">主演出 · K-pop 舞蹈团</div><div class="x">约 20 分钟，热门曲目串烧，最后带全场一起跳；之后可接 DJ</div></div></li>
+          <li><div class="t">21:00</div><div><div class="w">收尾合影</div></div></li>
+          <li><div class="t">21:15</div><div><div class="w">发车返回乐天酒店</div><div class="x">约 40 分钟，22:00 前后抵达</div></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card"><span class="tag">晚宴形式 · Beyond the Table 包场</span>
+          <p>150 席空间只坐 60 人，留出舞台、演出区与抽奖区；演出用音响灯光另行补充。外调出张料理团队，含厨师、服务员、餐具与布草，以济州黑猪、海鲜等本地食材为主。</p>
+          <div class="grid g2" style="margin-top:12px">
+            <div class="room"><div class="rn" style="font-size:15px">形式 A · 自助</div><div class="ru">现场设档口，现切现烤；走动多、气氛活，适合边吃边看演出</div></div>
+            <div class="room"><div class="rn" style="font-size:15px">形式 B · 套餐</div><div class="ru">按桌上菜，一人一份；更正式，流程容易控时，适合颁奖环节多</div></div>
+          </div>
+        </div>
+        <div class="note">与贵方要求的两处差异：晚宴前不回酒店，在场地内休整；餐厅不在酒店周边，返程约 40 分钟。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY4 -->
+  <div class="panel" id="d4">
+    <div class="day-h"><div><h3>返程日：FGC 60 人自乐天酒店送机</h3></div></div>
+    <div class="card"><ul class="tl">
+      <li><div class="t">上午</div><div><div class="w">乐天退房</div><div class="x">驻店人员协助退房与行李</div></div></li>
+      <li><div class="t">按航班</div><div><div class="w">乐天 → 济州机场</div><div class="x">大巴 2 + 奔驰斯宾特 2，每车 1 名中文随车人员；车程约 1 小时</div></div></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="shuttle"><div class="wrap">
+  <div class="sec-h"><span class="no">05</span><h2>接驳总表</h2></div>
+  <p class="lede">每车一名中文随车人员。红底为 1/26 下午新方案路线，划线为取消的原路线。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>日期</th><th>时间</th><th>路线</th><th>车辆</th><th>对象</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1/24</td><td class="num">按航班</td><td>机场 → 布英、乐天</td><td>乐天大巴 2 · 布英大巴 2 + VIP 小车，按航班分批</td><td>全体</td></tr>
+      <tr class="new"><td class="num">1/24</td><td class="num">晚间</td><td>乐天 → 晚宴餐厅 → 乐天（选方案 1、2 时）</td><td>VIP 小车；选乐天酒店餐厅则无需接驳</td><td>投资人约 25</td></tr>
+      <tr><td class="num">1/25</td><td class="num">08:20</td><td>乐天 → ICC</td><td>VIP 小车（Sprinter / 埃尔法 / G90）</td><td>投资人</td></tr>
+      <tr><td class="num">1/25</td><td class="num">11:40</td><td>布英 → ICC</td><td>VIP 小车（Sprinter / 埃尔法 / G90）</td><td>先行人员</td></tr>
+      <tr><td class="num">1/25</td><td class="num">12:00</td><td>乐天、布英 → ICC</td><td>乐天大巴 2 · 布英大巴 2 × 2 趟</td><td>全体入场</td></tr>
+      <tr><td class="num">1/25</td><td class="num">22:00</td><td>ICC → 乐天、布英</td><td>乐天大巴 2 + 奔驰斯宾特 2 · 布英大巴 2 × 2 趟</td><td>全体返回</td></tr>
+      <tr><td class="num">1/26</td><td class="num">08:30</td><td>乐天 → ICC</td><td>大巴 2 + 奔驰斯宾特 2</td><td>乐天 60</td></tr>
+      <tr><td class="num">1/26</td><td class="num">08:40</td><td>布英 → ICC</td><td>大巴 2 × 2 趟</td><td>布英 120</td></tr>
+      <tr><td class="num">1/26</td><td class="num">13:00</td><td>ICC → 布英 → 机场</td><td>大巴 2 × 2 趟，送机按航班定</td><td>布英 120</td></tr>
+      <tr class="cut"><td class="num">1/26</td><td class="num">13:00–22:00</td><td>ICC → 半日游 → 乐天 → ICC → 乐天</td><td>大巴 2 + 奔驰斯宾特 2</td><td>FGC 60</td></tr>
+      <tr class="new"><td class="num">1/26</td><td class="num">12:45–22:00</td><td><b>方案 A</b>：ICC → 9.81 Park（约 40 分钟）→ 思索之苑（约 30 分钟）→ 乐天（约 40 分钟）</td><td>45 座大巴 2 + 奔驰斯宾特 2，全天跟团</td><td>FGC 60</td></tr>
+      <tr class="new"><td class="num">1/26</td><td class="num">13:00–22:00</td><td><b>方案 B</b>：ICC → Running Man（约 5 分钟）→ 思索之苑（约 40 分钟）→ 乐天（约 40 分钟）</td><td>45 座大巴 2 + 奔驰斯宾特 2，全天跟团</td><td>FGC 60</td></tr>
+      <tr><td class="num">1/27</td><td class="num">按航班</td><td>乐天 → 机场</td><td>大巴 2 + 奔驰斯宾特 2</td><td>FGC 60</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">表中“奔驰斯宾特 2”为原方案写法；按 12/1 确认，VIP 小车为 Sprinter、埃尔法、G90 各 3 + 1 辆（共 12 辆）。用车日期与每日小时数待定。</div>
+  <div class="note">车辆配置：<b>大巴 4 辆</b>（乐天 2 辆、布英 2 辆，45 座）+ <b>VIP 小车 12 辆</b>（Sprinter、埃尔法、G90 各 3 + 1 辆）。大巴单价参照 1/26 方案 ¥5,000／辆·日，4 辆 ¥20,000／日。全部车辆按 1/24–1/27 共 4 天、每天 12 小时预算，合计 ¥291,200（超时 ¥500／小时另计）。</div>
+
+  <h3 id="vipcar" style="margin-top:32px">酒店往返小车 · 三款全部使用（各 3 + 1 辆）</h3>
+  <div class="grid g3">
+    <div class="card"><div class="opt-h"><span class="tag">奔驰 Sprinter · 9 座 × 4</span><span class="pr">¥24,000<small style="font-size:12px;color:var(--muted)">／天</small></span></div><ul><li>¥6,000／辆·天（12 小时）</li><li>超时 ¥500／小时</li><li>3 辆 + 1 辆备用 = 4 × ¥6,000</li></ul><p class="muted" style="font-size:13px;margin-top:6px">与原方案同车型；1/26 下午用车已含在大会总报价内。</p></div>
+    <div class="card"><div class="opt-h"><span class="tag">丰田 埃尔法 · 9 座 × 4</span><span class="pr">¥18,400<small style="font-size:12px;color:var(--muted)">／天</small></span></div><ul><li>¥4,600／辆·天（12 小时）</li><li>超时 ¥500／小时</li><li>3 辆 + 1 辆备用 = 4 × ¥4,600</li></ul><p class="muted" style="font-size:13px;margin-top:6px">资料标注 9 座。</p></div>
+    <div class="card"><div class="opt-h"><span class="tag">捷尼赛思 G90 × 4</span><span class="pr">¥10,400<small style="font-size:12px;color:var(--muted)">／天</small></span></div><ul><li>¥2,600／辆·天（12 小时）</li><li>超时 ¥500／小时</li><li>3 辆 + 1 辆备用 = 4 × ¥2,600</li></ul><p class="muted" style="font-size:13px;margin-top:6px">轿车，每辆约坐 3 人<span class="est">推算</span>，适合 VIP 单独接送。</p></div>
+  </div>
+  <div class="note">每日合计：大巴 4 辆 ¥20,000 + Sprinter ¥24,000 + 埃尔法 ¥18,400 + G90 ¥10,400 = <b>¥72,800／日</b>（小车 12 辆 ¥52,800）；× 4 天（1/24–1/27）= <b>¥291,200</b>。</div>
+  <div class="note">每款 3 + 1 辆均按 4 辆全额计费；超时 ¥500／小时另计。1/26 下午团建用车（大巴 2 + Sprinter 2）在此预算内，1/26 报价单中不再重复计算。</div>
+</div></section>
+
+<section id="staff"><div class="wrap">
+  <div class="sec-h"><span class="no">06</span><h2>现场人员 · 主持 · 礼仪</h2></div>
+  <p class="lede">总控一人统筹，各岗位按天到位；1/26 下午另配一支团队跟到底。</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">总控 · 1 人</span><p>1/24–1/27 全程。统一指挥、对接贵方负责人、把控每个时间节点。</p></div>
+    <div class="card"><span class="tag">会场协调 · 2 人</span><p>驻 ICC。对接场地、餐饮、舞台技术与汉拿厅翻台。</p></div>
+    <div class="card"><span class="tag">酒店签到入住 · 4 人</span><p>布英 2、乐天 2。1/24 签到分房发卡，之后驻店协调发车与退房。</p></div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:16px"><table>
+    <thead><tr><th>日期</th><th>岗位</th><th>人数</th><th>时段</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1/24</td><td>兼职（搭建彩排）</td><td>4 人（2 男 2 女）</td><td class="num">09:00–21:00</td></tr>
+      <tr><td class="num">1/25</td><td>礼仪（签到、引导、颁奖）</td><td>6 人（3 + 3 轮岗）</td><td class="num">08:00–22:00</td></tr>
+      <tr><td class="num">1/25</td><td>兼职</td><td>4 人（2 男 2 女）</td><td class="num">08:00–24:00</td></tr>
+      <tr><td class="num">1/26</td><td>礼仪（分组研讨会）</td><td>6 人（4 + 2 轮岗）</td><td class="num">08:00–13:00</td></tr>
+      <tr class="cut"><td class="num">1/26</td><td>礼仪（ICC 年会晚宴）</td><td>2 人</td><td class="num">16:00–21:30</td></tr>
+      <tr><td class="num">1/26</td><td>兼职</td><td>4 人</td><td class="num">08:00–24:00</td></tr>
+      <tr><td class="num">全程</td><td>中文随车人员</td><td>DAM 8 人 · FGC 2 人</td><td>每车 1 人，点名、引导、航班对接</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-top:32px">1/26 下午团队 · 两个场地，一支团队跟到底（10 人）</h3>
+  <div class="grid g5" id="pmTeam"></div>
+  <p class="muted" style="font-size:13px;margin-top:10px">场地方人员：方案 A 由 9.81 Park 团体专员负责赛事运营与安全；方案 B 由体验馆与卡丁车场工作人员负责设备与安全。人数与费用待确认。</p>
+
+  <h3 style="margin-top:32px">主持人与礼仪</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">主持候选 A · 中英韩三语</span><p>杭州师范大学播音主持本科，韩国梨花女子大学传媒硕士；国家播音员主持人资格证 · 韩语高级 · 英语 CET-6。</p><ul><li>2023 路特斯 75 周年庆典（中英）</li><li>2025 西门子 Simcenter 峰会千人大会（中英）</li><li>2025 现代汽车氢能研发中心开幕（中韩）</li></ul></div>
+    <div class="card"><span class="tag">主持候选 B · 金青 · 中韩英日</span><p>中文、韩文母语，英语专业八级，日语 N1。</p><ul><li>年均 100+ 场中韩活动主持</li><li>合作 50+ 位韩国艺人</li><li>合作 30+ 个中韩城市政府项目</li></ul></div>
+    <div class="card"><span class="tag">礼仪 · 6 人 + 2 人</span><p>1/25 6 人（3 + 3 轮岗）08:00–22:00；1/26 6 人 08:00–13:00。机票住宿实报实销，需提供工作餐。</p><p class="muted" style="margin-top:8px;font-size:13px">原 1/26 16:00–21:30 晚宴礼仪 2 人，随晚宴移出 ICC 改由 1/26 下午团队承担，是否保留待确认。</p></div>
+  </div>
+</div></section>
+
+<section id="food"><div class="wrap">
+  <div class="sec-h"><span class="no">07</span><h2>餐饮 · 茶歇 · 物料</h2></div>
+  <p class="lede">ICC 内各餐已按 ICC 场地餐饮报价（12/1）填入单价（人民币）；菜单待确定，12/15–1/15 之间可试菜审核。另有 1/24 投资人晚宴与晚宴花艺两项新增，见本节下方。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>场次</th><th>时间 · 地点</th><th class="num">人数</th><th>暂定菜单</th><th>单价 · 小计</th><th>请贵方确定</th></tr></thead>
+    <tbody>
+      <tr class="new"><td>1/24 投资人晚宴 <span class="pill tbd">三选一</span></td><td>抵达日晚间 · 时间按航班定</td><td class="num">约 25</td><td>韩式定食 · 韩式烤肉 · 乐天酒店餐厅</td><td>¥400–715／人（见三方案）</td><td>选定方案与开始时间；见 <a href="#invdinner">三方案比较</a></td></tr>
+      <tr><td>1/25 投资人会议茶歇</td><td>09:00–12:00 · 3F 303</td><td class="num">30</td><td>咖啡、茶、点心</td><td><b>¥50／人 · ¥1,500</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>茶歇档次</td></tr>
+      <tr><td>1/25 投资人午宴</td><td>12:00 · 5F 海景厅</td><td class="num">30</td><td>西式套餐</td><td><b>¥700／人 · ¥21,000</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>西式或融合式</td></tr>
+      <tr><td>1/25 大会茶歇</td><td>14:20 · 15:40 · 3F 汉拿厅门口</td><td class="num">180</td><td>咖啡、茶、饼干、糕点、果汁</td><td><b>¥120／人 · ¥21,600</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>茶歇档次</td></tr>
+      <tr><td>1/25 颁奖晚宴</td><td>19:00 · 汉拿厅</td><td class="num">180<br><small>原按 200 席</small></td><td>西式套餐</td><td><b>¥700／人 · ¥126,000</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>西式或融合式（融合式更合中国客人口味）· 酒水 · 最终人数</td></tr>
+      <tr><td>1/26 研讨会茶歇</td><td>上午 · 3F 分组会议室</td><td class="num">180</td><td>咖啡、茶、点心</td><td><b>¥120／人 · ¥21,600</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>茶歇档次</td></tr>
+      <tr><td>1/26 自助午餐</td><td>12:00 · Delizia</td><td class="num">180<br><small>原按 200 席</small></td><td>自助餐</td><td><b>¥350／人 · ¥63,000</b> <span class="pill gold" style="margin:0">ICC 报价</span></td><td>菜品清单确认 · 最终人数</td></tr>
+      <tr class="cut"><td>1/26 年会晚宴（ICC 原案）</td><td>19:00 · 汉拿厅</td><td class="num">180</td><td>晚餐</td><td>¥850／人 · ¥153,000（场租另计 ¥58,500）</td><td>仅作退路，见报价框架</td></tr>
+      <tr class="new"><td>1/26 年度晚宴</td><td>19:00 · 思索之苑 Beyond the Table</td><td class="num">60</td><td>外调料理团队 · 济州食材自助或位上套餐</td><td><b>预算 ¥800／人 · ¥48,000</b></td><td>形式（自助或套餐）、是否含酒水 · 欢迎饮品</td></tr>
+      <tr class="new"><td>1/26 下午茶歇</td><td>A：14:40–15:00 9.81 Park · B：随卡丁车时段</td><td class="num">60</td><td>热咖啡、柚子茶、生姜茶；三明治、糕点、济州柑橘</td><td><b>¥100／人 · ¥6,000</b></td><td>供应方（园内餐饮或我方外送）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="note" style="margin:0">饮食禁忌：请随名单提供忌口与过敏统计，按位上的晚宴需逐桌对应。</div>
+    <div class="note red" style="margin:0">尚未安排的一餐：1/25 中午投资人以外嘉宾的午餐。</div>
+  </div>
+
+  <div id="confirm1201"></div>
+  <h3 id="invdinner" style="margin-top:32px">1/24 投资人晚宴 · 三方案（约 25 人 · 抵达日晚 · 12/1 待确认事宜）</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">方案 1 · 韩式定食店</span>
+      <p><b>相见礼豪华套餐</b> 约 ¥400／人<br><span class="muted" style="font-size:13px">生牛肉、九折板、寿司、海鲜、生鱼片、烤鲍鱼、大对虾、小烤肉、包肉、炖带鱼、石锅拌饭、海带汤</span></p>
+      <p style="margin-top:8px"><b>乡土贵宾盛宴套餐</b> 约 ¥500／人<br><span class="muted" style="font-size:13px">凉拌生鱼、生牛肉、生鱼片、海鲜、海螺、大对虾、烤带鱼、鲍鱼、小烤肉、烤鱼、炖带鱼、济州砧板黑猪肉、石锅拌饭</span></p>
+      <p style="margin-top:8px"><span class="pill gold">25 人 ≈ ¥10,000–12,500</span><span class="est">推算</span></p>
+      <p class="muted" style="font-size:13px"><span class="pill tbd">待定</span> 是否有容纳约 25 人的独立包间，12/1 确认</p></div>
+    <div class="card"><span class="tag">方案 2 · 韩式烤肉店</span>
+      <p>韩式烤肉，菜品与环境以资料照片为准。</p>
+      <p style="margin-top:8px"><span class="pill">价格待报</span></p>
+      <p class="muted" style="font-size:13px"><span class="pill tbd">待定</span> 是否有容纳约 25 人的独立包间及价格，12/1 确认</p></div>
+    <div class="card"><span class="tag">方案 3 · 乐天酒店内餐厅</span>
+      <p>¥650／位（含酒店税）<br>经代理预订另加 10% 服务费：¥715／位</p>
+      <p style="margin-top:8px"><span class="pill gold">25 人 ≈ ¥16,250（代理 ¥17,875）</span><span class="est">推算</span></p>
+      <p class="muted" style="font-size:13px"><span class="pill tbd">待定</span> 餐厅环境照片与菜单 12/1 提供；优点是不需另外接驳</p></div>
+  </div>
+  <div class="note">1/24 投资人抵达后的欢迎晚餐，与 1/25 12:00 5F 海景厅投资人午宴（30 人，已定）是两场不同餐叙。请确认：选哪一方案、开始时间（按航班抵达）、人数。方案 1、2 在酒店外，用酒店往返小车接送；方案 3 在乐天酒店内，无需接驳。</div>
+
+  <h3 style="margin-top:32px">晚宴花艺（12/1 待确认事宜）</h3>
+  <div class="grid g2">
+    <div class="card"><span class="tag">花艺 · 圆桌桌花</span>
+      <p>参考方向：白色桌布配透明花器，红色系花材（红掌、大丽花等）低矮点缀。实际由韩国当地花艺提供，<b>12/1 安排打样</b>，效果以打样为准。</p>
+      <p style="margin-top:8px"><span class="pill gold">约 ¥500／桌</span><span class="est">预估</span></p></div>
+    <div class="card"><span class="tag">数量与金额推算</span>
+      <ul><li>1/25 颁奖晚宴 200 人 ÷ 10 人／桌 ≈ 20 桌 → 约 ¥10,000</li><li>1/26 年度晚宴（思索之苑）60 人 ≈ 6–8 桌 → 约 ¥3,000–4,000（如需要）</li><li>投资人晚宴约 25 人 ≈ 2–3 桌（如在包间内布置）</li></ul>
+      <p class="muted" style="font-size:13px;margin-top:6px"><span class="est">推算</span> 每桌 10 人为假设；适用哪几场、主桌是否加大款待定。</p></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card"><span class="tag">签到台 · 酒店 2 处 + ICC 1 处</span><p>1/24 布英、乐天大堂各设 1 处，发放房卡与活动资料；1/25–26 ICC 3F 大厅设 1 处，签到、胸牌、合影背景。</p><p class="muted" style="margin-top:6px;font-size:13px">待定：背景板画面与尺寸、签到台数量、纸质还是扫码签到</p></div>
+    <div class="card"><span class="tag">舞台 · 汉拿厅</span><p>LED 7.9 × 4.3 米，移动舞台 9.6 × 3.6 米；全体大会与颁奖晚宴共用，翻台只换桌型与屏幕画面，舞台不动。</p><p class="muted" style="margin-top:6px;font-size:13px">待定：舞台造型与设计稿、灯光音响增配、讲台与颁奖动线、屏幕规格</p></div>
+    <div class="card"><span class="tag">物料 · 主视觉延展一套</span><p>背景板、指引牌、桌卡、胸牌、议程册、车辆标识、伴手礼袋；1/24 09:00 起进场，兼职 4 人清点整理。</p><p class="muted" style="margin-top:6px;font-size:13px">待定：清单与数量、中国带入还是济州制作、到货时间</p></div>
+    <div class="card"><span class="tag">活动 T 恤 · 13:30 发放</span><p>按组分色（4 色区分 A–D 组，或统一单色），印年会主视觉 + 组名；60 件另加工作人员与备用。</p><p class="muted" style="margin-top:6px;font-size:13px">需贵方提供：主视觉文件、尺码统计、单色或分色</p></div>
+    <div class="card"><span class="tag">伴手礼 · 每人一份</span><ul><li>济州柑橘 / 汉拿峰巧克力</li><li>济州绿茶或柑橘茶礼盒</li><li>石头爷爷（돌하르방）小摆件或香皂</li><li>山茶花护手霜</li><li>A：个人赛车视频与成绩卡 · B：Running Man 周边（待询）</li></ul><p class="muted" style="margin-top:6px;font-size:13px">建议装进拜年礼福袋，当场带走</p></div>
+    <div class="card"><span class="tag">摄影摄像 · 13:30–21:15</span><p>摄影 1 人 + 摄像 1 人，跟拍下午团建、韩服赏园与晚宴；交付精选照片与活动回顾短片。可选：下午花絮当晚快剪，在晚宴上播放。</p></div>
+  </div>
+</div></section>
+
+<section id="quote"><div class="wrap">
+  <div class="sec-h"><span class="no">08</span><h2>分项报价框架 · 1/26 下午与晚宴</h2></div>
+  <p class="lede">按 1/26 两方案报价单（12/1）填入。第 1 项分方案 A / B，其余两方案相同。单位：人民币（¥），按 60 人计。部分单价仍注明“待场地 / 餐饮团队最终确认”。</p>
+  <div class="qbar">
+    <div><span class="pill gold">已报价</span><span class="pill red">未报价</span><span class="pill">估 · 未报价项的内部预估</span></div>
+    <button class="btn no-print" type="button" id="estToggle">隐藏金额列（对外发送前）</button>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="num">#</th><th>条目</th><th>包含内容</th><th class="num">数量</th><th>单价 / 状态</th><th class="num estcol">小计 · 方案 A</th><th class="num estcol">小计 · 方案 B</th></tr></thead>
+    <tbody id="quoteBody"></tbody>
+  </table></div>
+  <p class="muted estcol" style="font-size:13px;margin-top:10px">已报价小计与报价单一致：方案 A ¥211,860 + 服务费 ¥21,186 = ¥233,046；方案 B ¥205,900 + ¥20,590 = ¥226,490。未报价项预估仅供内部参考。</p>
+  <h3 style="margin-top:28px">ICC JEJU · 场地与餐饮报价（12/1 收到）</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>日期</th><th>场次 · 场地</th><th class="num">场租 + 投影</th><th>餐饮</th><th class="num">合计</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1/24</td><td>搭建日 · 3F 汉拿厅（1 天）</td><td class="num">¥62,000 + ¥6,500</td><td>—</td><td class="num">¥68,500</td></tr>
+      <tr><td class="num">1/25</td><td>投资人会议 · 3F 303（半天）</td><td class="num">¥3,700 + ¥900</td><td>茶歇 ¥50 × 30 = ¥1,500</td><td class="num">¥6,100</td></tr>
+      <tr><td class="num">1/25</td><td>VIP 室（半天）</td><td class="num">¥3,700 + ¥900</td><td>—</td><td class="num">¥4,600</td></tr>
+      <tr><td class="num">1/25</td><td>投资人午宴 · 5F Ocean View</td><td class="num">—</td><td>午餐 ¥700 × 30 = ¥21,000</td><td class="num">¥21,000</td></tr>
+      <tr><td class="num">1/25</td><td>经销商大会 & 颁奖晚宴 · 3F 汉拿厅（1 天）</td><td class="num">¥52,000 + ¥6,500</td><td>茶歇 ¥120 × 180 = ¥21,600；晚餐 ¥700 × 180 = ¥126,000</td><td class="num">¥206,100</td></tr>
+      <tr><td class="num">1/26</td><td>分组研讨 · 300 / 301 / 302 / 303A / 303B（半天）</td><td class="num">¥12,800 + ¥4,500</td><td>茶歇 ¥120 × 180 = ¥21,600</td><td class="num">¥38,900</td></tr>
+      <tr><td class="num">1/26</td><td>自助午餐 · 3F Delizia</td><td class="num">—</td><td>午餐 ¥350 × 180 = ¥63,000</td><td class="num">¥63,000</td></tr>
+      <tr class="sub"><td></td><td>小计</td><td class="num">¥153,500</td><td>¥254,700</td><td class="num">¥408,200</td></tr>
+      <tr class="cut"><td class="num">1/26</td><td>年会 · 3F 汉拿厅（ICC 原案，已改至思索之苑）</td><td class="num">¥52,000 + ¥6,500</td><td>晚餐 ¥850 × 180 = ¥153,000</td><td class="num">¥211,500</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:13px;margin-top:10px">ICC 报价按 180 人计（日程按 200 席布置）；VIP 室报 1 间（原方案 2 间）；1/25 中午投资人以外嘉宾的午餐未含。划线一行为 ICC 原年会方案，仅在思索之苑不可用时作退路参考，60 人时需请 ICC 重新报价。</p>
+  <h3 style="margin-top:28px">大会本篇 · 新增参考单价（12/1 待确认事宜）</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>条目</th><th>内容</th><th>数量</th><th>单价</th><th>小计 / 状态</th></tr></thead>
+    <tbody>
+      <tr class="tbd"><td><b>晚宴花艺</b></td><td>圆桌桌花，韩国当地花艺，12/1 打样</td><td class="num">约 20 桌<span class="est">推算</span></td><td>约 ¥500／桌<span class="est">预估</span></td><td>约 ¥10,000（仅 1/25 颁奖晚宴）</td></tr>
+      <tr><td><b>酒店大巴</b></td><td>45 座大巴，乐天 2 辆 + 布英 2 辆；单价参照 1/26 方案</td><td class="num">4 辆</td><td>¥5,000／辆·天</td><td>¥20,000／天 × 4 天 = ¥80,000</td></tr>
+      <tr><td><b>酒店往返小车</b> · 奔驰 Sprinter</td><td>奔驰 Sprinter 9 座，12 小时，超时 ¥500／小时</td><td class="num">3 + 1 辆</td><td>¥6,000／辆·天</td><td>¥24,000／天 × 4 = ¥96,000</td></tr>
+      <tr><td><b>酒店往返小车</b> · 丰田 埃尔法</td><td>丰田 埃尔法 9 座，12 小时，超时 ¥500／小时</td><td class="num">3 + 1 辆</td><td>¥4,600／辆·天</td><td>¥18,400／天 × 4 = ¥73,600</td></tr>
+      <tr><td><b>酒店往返小车</b> · 捷尼赛思 G90</td><td>捷尼赛思 G90，12 小时，超时 ¥500／小时</td><td class="num">3 + 1 辆</td><td>¥2,600／辆·天</td><td>¥10,400／天 × 4 = ¥41,600</td></tr>
+      <tr class="sub"><td colspan="4">车辆合计（大巴 4 + 小车 12）· 4 天 × 12 小时</td><td>¥72,800／天 × 4 = ¥291,200</td></tr>
+      <tr class="tbd"><td><b>1/24 投资人晚宴</b> 方案 1</td><td>韩式定食店，两档套餐</td><td class="num">约 25 人</td><td>¥400 / ¥500／人</td><td>约 ¥10,000–12,500<span class="est">推算</span> · 包间待确认</td></tr>
+      <tr class="tbd"><td><b>1/24 投资人晚宴</b> 方案 2</td><td>韩式烤肉店</td><td class="num">约 25 人</td><td>待报价</td><td>包间与价格 12/1 确认</td></tr>
+      <tr class="tbd"><td><b>1/24 投资人晚宴</b> 方案 3</td><td>乐天酒店内餐厅（含酒店税）；代理预订 +10%</td><td class="num">约 25 人</td><td>¥650 / ¥715／位</td><td>¥16,250 / ¥17,875<span class="est">推算</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:13px;margin-top:10px">以上为 1/26 下午 14 项以外的大会本篇新增项目，均为 12/1 资料所列价格（人民币）；三款小车全部使用、合计如上；投资人晚宴三选一，不合计。</p>
+  <p class="muted" style="font-size:13px;margin-top:10px">1/24–1/26 上午大会部分（ICC 场地、两家酒店住宿、餐饮、接驳等）见另行提交的总报价单（不含 1/26 下午）。</p>
+</div></section>
+
+<section id="risk"><div class="wrap">
+  <div class="sec-h"><span class="no">09</span><h2>执行要点与预案</h2></div>
+  <p class="lede">按触发条件 → 应对 → 负责人列出。<span class="lvl h"></span>高　<span class="lvl m"></span>中　<span class="lvl l"></span>低</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>风险</th><th>触发条件 / 判断时点</th><th>应对</th><th>负责</th></tr></thead>
+    <tbody id="riskBody"></tbody>
+  </table></div>
+  <h3 style="margin-top:28px">紧急联络</h3>
+  <div class="sos">
+    <div><b>119</b><span>急救 · 消防（韩国）</span></div>
+    <div><b>112</b><span>警察</span></div>
+    <div><b>1330</b><span>韩国旅游热线 · 中文 24 小时</span></div>
+    <div><b>010-5533-2275</b><span>贝丽旅行 李永俊 · 现场总负责</span></div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:10px">就近医院（待现场确认路线）：中文旅游区一侧 西归浦医疗院；涯月 / 济州市一侧 济州大学病院。现场总控与随队向导的手机号在出发前另附名单。</p>
+</div></section>
+
+<section id="todo"><div class="wrap">
+  <div class="sec-h"><span class="no">10</span><h2>请贵方确认</h2></div>
+  <p class="lede">合并两份提案的待确认事项，去重后共 14 件，另加 12/1 待确认事宜 3 件（共 17 件）。<span class="pill gold">大会</span><span class="pill red">1/26 下午</span><span class="pill tbd">12/1 新增</span></p>
+  <ol class="checks" id="todoList"></ol>
+</div></section>
+
+<footer><div class="wrap">
+  <b>贝丽旅行（트레블벨라㈜）</b> · 李永俊 · 010-5533-2275 · lee@pinstay.net<br>
+  整合自：日程模拟提案（2026.11.22）· 1/26 下午团建与年度晚宴方案 A / B（2026.11.27）· 待确认事宜（2026.12.01：花艺、接驳车型、投资人晚宴）<br><span style="font-size:12px">标记说明：<span class="pill tbd">待定</span> 与原方案冲突或待贵方决定 · <span class="est">推算</span> 由我方按假设推算，非报价</span>
+</div></footer>
+
+<script>
+(function(){
+  /* ---------- Gantt ---------- */
+  var START=8, END=22, SPAN=END-START;
+  function pos(t){var p=t.split(':');return ((+p[0]+(+p[1]||0)/60)-START)/SPAN*100;}
+  var rows=[
+    ['1/24（日）','全体',[['08:00','18:30','move','按航班接机入住'],['18:30','20:30','meal','投资人晚宴（约 25 人）']], [['09:00','15:00','act','ICC 搭建 · 设备进场'],['15:00','20:00','act','讲者与技术彩排（汉拿厅）']]],
+    ['1/25（一）','全体 180+ 人',[['09:00','12:00','meet','投资人会议'],['12:00','13:00','meal','投资人午宴（5F）'],['13:00','17:00','meet','全体大会（汉拿厅）'],['17:00','19:00','act','翻台 · Mingle'],['19:00','22:00','party','颁奖晚宴（汉拿厅）']]],
+    ['1/26（二）','布英 120 人',[['09:00','12:00','meet','分组研讨会 5 组'],['12:00','13:00','meal','午餐'],['13:00','17:00','move','回布英取行李 · 按航班送机']]],
+    ['1/26（二）','乐天 FGC 60 人',[['09:00','12:00','meet','分组研讨会 5 组'],['12:00','12:45','meal','午餐'],['12:45','13:30','move','→9.81'],['13:30','16:20','act','团建（方案 A）'],['16:20','16:50','move','→'],['16:50','19:00','act','韩服赏园 · 拜年礼'],['19:00','21:15','party','年度晚宴 · 思索之苑'],['21:15','22:00','move','→乐天']]],
+    ['1/27（三）','乐天 60 人',[['08:00','13:00','move','乐天退房 · 按航班送机']]]
+  ];
+  var g=document.getElementById('ganttInner'), h='<div class="g-axis"><div></div><div class="ticks">';
+  for(var i=START;i<=END;i++){h+='<span style="left:'+((i-START)/SPAN*100)+'%">'+(i<10?'0':'')+i+'</span>';}
+  h+='</div></div>';
+  rows.forEach(function(r){
+    var bars=r[2].concat(r[3]||[]);
+    if(r[3]){ // two tracks for 1/24
+      h+=row(r[0],r[1]+' · 嘉宾',r[2])+row('','会场',r[3]);
+    } else h+=row(r[0],r[1],bars);
+  });
+  function row(a,b,bars){
+    var s='<div class="g-row"><div class="lab">'+a+'<small>'+b+'</small></div><div class="track">';
+    bars.forEach(function(x){var l=pos(x[0]),w=pos(x[1])-l;s+='<div class="bar '+x[2]+'" style="left:'+l+'%;width:calc('+w+'% - 2px)" title="'+x[0]+'–'+x[1]+' '+x[3]+'">'+x[3]+'</div>';});
+    return s+'</div></div>';
+  }
+  g.innerHTML=h;
+
+  /* ---------- Day 2 blocks ---------- */
+  var d2=[['09:00–12:00','投资人会议','3F · 303 室','20–30 人 · 课桌式 · 上午茶歇 1 次'],['12:00–13:00','投资人午宴','5F · 海景厅','30 人 · 私密圆桌 · 乘电梯上 5 楼'],['13:00–17:00','全体大会','3F · 汉拿厅','200 席课桌式 + 舞台 · 厅门口茶歇 2 次'],['17:00–19:00','Mingle','3F · 大厅','汉拿厅翻台 2 小时，嘉宾在大厅交流'],['19:00–22:00','颁奖晚宴','3F · 汉拿厅','200 人圆桌 · 西式按位上 + 舞台']];
+  document.getElementById('d2blocks').innerHTML=d2.map(function(x){return '<div class="card"><span class="tag">'+x[0]+'</span><h3 style="margin:0 0 4px">'+x[1]+'</h3><div class="pill gold" style="margin-bottom:8px">'+x[2]+'</div><p style="font-size:14px">'+x[3]+'</p></div>';}).join('');
+
+  /* ---------- Day 3 PM timelines ---------- */
+  var common=function(t){return [
+    [t[0],'换韩服','White Room 分男女更衣，更衣助理协助，约 25 分钟','思索之苑'],
+    [t[1],'分组赏园','沿用下午 4 个组，每组一名中文向导讲解庭园','思索之苑'],
+    [t[2],'拜年礼 · 新年大合影','礼仪讲师教新年大礼，互道吉祥话，每人领福袋',''],
+    ['18:00','欢迎饮品 · 休整','闭园后全场专用；可继续穿韩服或换回便装',''],
+    ['19:00','年度晚宴 · 庭园餐厅包场','用餐 → 抽奖 → 颁奖 → 演出 → 收尾','Beyond the Table',1],
+    ['21:15','晚宴结束 · 返回酒店','约 40 分钟，22:00 前后抵达乐天酒店','']];};
+  var A=[['12:00','自助午餐','研讨会结束后用餐','ICC Delizia'],['12:45','ICC → 9.81 Park','大巴 2 辆 + 奔驰斯宾特 2 辆，约 40 分钟',''],['13:30','开场 · 分组 · 安全说明','领取活动 T 恤，4 组各 15 人','9.81 Park'],['13:45','团队赛两轮 · 中间茶歇','赛道区与室内区交换，14:40 茶歇 20 分钟','',1],['15:55','冠军赛 · 颁奖 · 合影','各组最快车手决赛',''],['16:20','9.81 Park → 思索之苑','约 30 分钟','']].concat(common(['16:50','17:15','17:40']));
+  var B=[['12:00','自助午餐','研讨会结束后用餐','ICC Delizia'],['13:00','ICC → Running Man 体验馆','同在中文旅游区，车程约 5 分钟',''],['13:10','开场 · 分组 · 规则说明','领取活动 T 恤，4 组各 15 人','Running Man 济州店'],['13:25','两轮交换 · 各 60 分钟','Running Man 任务赛 ↔ 柑橘卡丁车与茶歇','',1],['15:35','颁奖 · 合影','公布团队总分与个人 R 积分王',''],['16:00','中文 → 思索之苑','约 40 分钟','']].concat(common(['16:40','17:05','17:35']));
+  function tl(list){return list.map(function(x){return '<li'+(x[4]?' class="hl"':'')+'><div class="t">'+x[0]+'</div><div><div class="w">'+x[1]+(x[3]?'<span class="loc">'+x[3]+'</span>':'')+'</div><div class="x">'+x[2]+'</div></div></li>';}).join('');}
+  document.getElementById('tlA').innerHTML=tl(A);
+  document.getElementById('tlB').innerHTML=tl(B);
+
+  /* ---------- PM team ---------- */
+  var team=[['主持人 · 1 人','中韩双语，下午赛事解说 / 积分播报，晚宴全程主持；可沿用大会主持候选人'],['总控 · 1 人','把控全天时间，对接贵方负责人与两个场地'],['晚宴执行 · 1 人','提前进场，对接餐饮与演出团队，盯布场与彩排'],['随队向导 · 4 人','每组 1 人，韩中双语；下午带队换场、翻译规则，傍晚讲解庭园'],['韩服组 · 3 人','礼仪讲师 1、更衣助理 2；穿戴、拜年礼教学与韩服回收']];
+  document.getElementById('pmTeam').innerHTML=team.map(function(x){return '<div class="card"><span class="tag">'+x[0]+'</span><p style="font-size:14px">'+x[1]+'</p></div>';}).join('');
+
+  /* ---------- Quote ---------- */
+  /* 1/26 两方案报价单（12/1）。[#,条目,内容,数量,单价说明,A,B,待报价说明] A/B 为已报价金额 */
+  var q=[
+    ['1a','团建场地 · 方案 A','9.81 Park 团体项目（重力赛车、激光对战、碰碰车，含场地方专员）¥286 × 60 = ¥17,160；开场与颁奖空间 ¥2,000（约 1 小时，可省）','60 人','¥286／人 + ¥2,000',19160,null,''],
+    ['1a','团建场地 · 方案 B','Running Man 任务赛 60 分钟场，团体入场 ¥220 × 60','60 人','¥220／人',null,13200,'柑橘卡丁车为套票，是否含在 ¥220 内待场地确认'],
+    ['1b','思索之苑 · 入园与包场','入园 ¥80 × 60 = ¥4,800；包场（庭园、White Room、Beyond the Table，至 21:15）¥10,000','1 处','¥80／人 + ¥10,000',14800,14800,''],
+    ['1c','晚宴布置','主背景、桌花、签到区','1 式','¥2,000',2000,2000,''],
+    ['2','团建策划与物料','赛制策划与现场执行、奖杯奖牌、分组标识与积分榜（4 组），各 ¥1,000','3 项','¥1,000／项',3000,3000,''],
+    ['3','文化体验项目','韩服外部调配 60 套（含配饰与更衣用品、配送）¥300／套 = ¥18,000；福袋 ¥10 × 60 = ¥600；拜年礼教学由主持人讲解','60 人','¥300／套 + ¥10／个',18600,18600,''],
+    ['4','主持人与现场人员','主持人 ¥5,000、总控 ¥3,000、晚宴执行 ¥1,500、随队向导 4 × ¥2,000 = ¥8,000','7 人','见内容',17500,17500,'韩服更衣助理 2 人未报价'],
+    ['5','下午茶歇','热饮、三明治、糕点、水果','60 人','¥100／人',6000,6000,''],
+    ['6','活动 T 恤','4 色分组，印主视觉与组名','60 件','¥180／件',10800,10800,'工作人员与备用件另计'],
+    ['7','交通','45 座大巴 2 辆 + 奔驰 Sprinter 2 辆，全天','4 辆','含在车辆 4 天预算',0,0,''],
+    ['8','晚宴场地与餐食','外调餐饮团队（厨师、服务、餐具布草，出张费含在单价内），自助或套餐','60 人','预算 ¥800／人',48000,48000,'酒水、欢迎饮品未报价'],
+    ['9','晚间节目与表演','开场打击乐 ¥8,000 · 用餐背景融合国乐 ¥20,000 · K-pop 舞蹈 ¥30,000（三段均为可选）','3 组','¥8,000 / 20,000 / 30,000',58000,58000,'演出音响灯光未报价'],
+    ['10','抽奖与颁奖布置','抽奖道具、颁奖背景；不含奖品','1 套','¥1,000',1000,1000,'奖品是否贵方自备待确认'],
+    ['11','当地伴手礼','济州主题礼品，款式待选','60 份','未报价',null,null,'款式选定后报价'],
+    ['12','摄影与摄像','摄影 ¥4,000、摄像（含无人机）¥6,000、回顾短片剪辑 ¥2,000','2 人','见内容',12000,12000,''],
+    ['13','设备、制作与杂项','物料运输与杂费 ¥1,000','1 式','¥1,000',1000,1000,'活动保险、韩服清洗未报价']];
+  /* 未报价项预估（内部参考） */
+  var pend=[['伴手礼 60 份',4800,9000],['韩服更衣助理 2 人（按兼职 ¥2,000／人）',4000,4000],['演出音响灯光',5000,10000],['活动保险、韩服清洗',2000,4000]];
+  function fm(n){return '¥'+Math.round(n).toLocaleString('en-US');}
+  function cell(v){return v===null?'<span class="muted">未报价</span>':v===0?'<span class="muted">含在车辆预算</span>':'<span class="fix">'+fm(v)+'</span>';}
+  var sA=0,sB=0,qh='';
+  q.forEach(function(x){
+    sA+=x[5]||0; sB+=x[6]||0;
+    var st=x[4]=='未报价'?'<span class="pill red">未报价</span>':'<span class="pill gold">'+x[4]+'</span>';
+    qh+='<tr><td class="num">'+x[0]+'</td><td><b>'+x[1]+'</b></td><td>'+x[2]+(x[7]?'<br><span class="warn">⚠ '+x[7]+'</span>':'')+'</td><td class="num">'+x[3]+'</td><td>'+st+'</td><td class="num estcol">'+(x[0]=='1a'&&x[5]===null?'<span class="muted">—</span>':cell(x[5]))+'</td><td class="num estcol">'+(x[0]=='1a'&&x[6]===null?'<span class="muted">—</span>':cell(x[6]))+'</td></tr>';
+  });
+  qh+='<tr class="sub"><td></td><td colspan="4">第 1–13 项已报价小计</td><td class="num estcol">'+fm(sA)+'</td><td class="num estcol">'+fm(sB)+'</td></tr>';
+  qh+='<tr><td class="num">14</td><td><b>服务费</b></td><td>代理服务费，按第 1–13 项合计计算</td><td class="num">10%</td><td><span class="pill gold">10%</span></td><td class="num estcol">'+fm(sA*.1)+'</td><td class="num estcol">'+fm(sB*.1)+'</td></tr>';
+  qh+='<tr class="tot"><td></td><td colspan="4">1/26 下午与晚宴 · 已报价合计（含服务费）</td><td class="num estcol">'+fm(sA*1.1)+'</td><td class="num estcol">'+fm(sB*1.1)+'</td></tr>';
+  var pl=0,ph=0; pend.forEach(function(p){pl+=p[1];ph+=p[2];});
+  qh+='<tr class="estcol"><td></td><td colspan="4" style="font-size:13px"><span class="qest">未报价项预估</span><span class="estmark">估</span><br><small>'+pend.map(function(p){return p[0]+' '+(p[1]===p[2]?fm(p[1]):fm(p[1])+'–'+fm(p[2]));}).join('；')+'；另有酒水、欢迎饮品、方案 B 卡丁车待确认</small></td><td class="num"><span class="qest">'+fm(pl*1.1)+' – '+fm(ph*1.1)+'</span></td><td class="num"><span class="qest">'+fm(pl*1.1)+' – '+fm(ph*1.1)+'</span></td></tr>';
+  qh+='<tr class="estcol"><td></td><td colspan="4"><b>含未报价项预估的全额</b><small>（含服务费，不含酒水、奖品）</small></td><td class="num"><b class="qest">'+fm((sA+pl)*1.1)+' – '+fm((sA+ph)*1.1)+'</b></td><td class="num"><b class="qest">'+fm((sB+pl)*1.1)+' – '+fm((sB+ph)*1.1)+'</b></td></tr>';
+  qh+='<tr class="estcol"><td></td><td colspan="6" class="muted" style="font-size:12px">已报价合计人均约 '+fm(sA*1.1/60)+'（A）／ '+fm(sB*1.1/60)+'（B）。演出三段（¥58,000）均为可选，只选一段可减少 ¥28,000–50,000。</td></tr>';
+  document.getElementById('quoteBody').innerHTML=qh;
+
+  var et=document.getElementById('estToggle');
+  et.addEventListener('click',function(){var h=document.body.classList.toggle('hide-est');et.textContent=h?'显示金额列':'隐藏金额列（对外发送前）';});
+
+  /* ---------- Risks ---------- */
+  /* [等级, 风险, 触发/时点, 应对, 负责] */
+  var r=[
+    ['h','场地档期未落实','9.81 Park / Running Man / 思索之苑均未答复；12 月中旬前须锁定','A、B 两方案互为备选：一处不可用即切换另一方案。思索之苑不可用时，晚宴回到原方案 ICC 汉拿厅（60 人套餐），韩服赏园改在 ICC 内进行','贝丽旅行'],
+    ['h','1/26 下午雨雪大风','前一天 18:00 看预报定方案，当天 11:00 最终确认','A：赛道区取消，改 LAB 981 大屏体感运动分组赛；B：卡丁车取消，任务赛改 90 分钟场次，四组分两批入场。时间与车辆不变','总控 + 场地专员'],
+    ['h','思索之苑晚间用场与外部餐饮','场地若不允许用场至 21:15 或外调餐饮团队进场','改为场地合作餐饮 / 缩短至 21:00；仍不可行则回到 ICC 汉拿厅方案','贝丽旅行'],
+    ['m','夜间返程与大风','21:15 发车，返程约 40 分钟','车辆全天跟团、不放空；21:00 主持提示收尾，准点发车；备伞，上车点设在室内出口','总控'],
+    ['m','冬季户外保暖','16:50–18:00 赏园时段，日落前后降温快','韩服套在便装外穿，每人备暖宝宝；茶歇以热饮为主；18:00 准时进入室内','韩服组'],
+    ['m','受伤 / 身体不适','赛车、卡丁车、激光对战等动态项目','出发前安全说明与身高着装确认；全员活动保险（第 13 项）；就近医院路线提前踩点，紧急时拨 119','总控 + 向导'],
+    ['m','演出团队未询档','选定节目后 2 周内须锁定','备选：只保留 1 段 + 背景音乐 / DJ；或改为贵方自演节目','晚宴执行'],
+    ['m','车辆故障 / 迟到','任一车辆迟到 10 分钟以上','VIP 接驳 3 辆另配备用 1 辆；大巴公司提供当日替补车联系人','总控'],
+    ['m','布英 2 辆大巴跑 2 趟','1/25 早间与 22:00 散场','第 1 趟提前发车，大堂专人点名引导；第 2 趟嘉宾在室内等候','贝丽旅行'],
+    ['m','1/26 布英退房与行李','120 人同日退房、按航班送机','会前退房、行李寄存；13:00 回酒店取行李后分批送机，行李多时加 1 辆行李车','贝丽旅行'],
+    ['m','汉拿厅 2 小时翻台','1/25 17:00–19:00','大会 17:00 必须准时结束；翻台人手与流程提前与 ICC 敲定，18:45 验收，嘉宾在 3F 大厅 Mingle','贝丽旅行 + ICC'],
+    ['l','菜单、忌口与航班','12/15–1/15 试菜；春运前机位紧张','提前试菜审核、按名单统计忌口与过敏；尽早锁定团队机位，航班变更时当天重排送机车次','贵方 + 贝丽旅行'],
+    ['l','人数临时变动','出发前 7 天确认最终人数','韩服、T 恤、伴手礼各备 5–10% 余量；餐饮按最终人数 ±5% 结算','贵方']];
+  document.getElementById('riskBody').innerHTML=r.map(function(x){return '<tr><td><span class="lvl '+x[0]+'"></span><b>'+x[1]+'</b></td><td>'+x[2]+'</td><td>'+x[3]+'</td><td class="muted" style="white-space:nowrap">'+x[4]+'</td></tr>';}).join('');
+
+  /* ---------- Todo ---------- */
+  var t=[
+    ['分房名单','布英 120 人（70 间）、乐天 60 人（40 间）的名单与房型','g'],
+    ['1/25 中午的午餐','投资人以外的嘉宾 12:00 发车前在哪里用餐','g'],
+    ['1/26 布英退房','退房时间与行李寄存方式','g'],
+    ['ICC 餐饮菜单','三餐套餐类型、酒水与茶歇档次；12 月中旬试菜','g'],
+    ['主持人与礼仪','主持选 A、B 或双主持，负责哪几场；礼仪候选人、身高与语言要求、着装','g'],
+    ['分组与 VIP 休息室','分组 4 组或 5 组；VIP 休息室 2 间的位置','g'],
+    ['航班信息','1/24 抵达、1/26 与 1/27 返程航班，用于排车','g'],
+    ['签到台、舞台与物料','主视觉源文件、舞台与签到台设计方向、物料清单与数量','g'],
+    ['1/26 下午方案','方案 A（9.81 Park）或方案 B（Running Man + 柑橘卡丁车）；取代原半日游 / 彩排分流','r'],
+    ['晚宴前不回酒店','在思索之苑休整，是否接受','r'],
+    ['晚宴形式与酒水','自助或套餐（人均预算 ¥800 已定），是否含酒水','r'],
+    ['演出','打击乐、融合国乐、K-pop 舞蹈中选哪几段；有无自演节目','r'],
+    ['抽奖与颁奖','奖品与奖项由哪一方准备','r'],
+    ['T 恤、韩服与伴手礼','T 恤单色或分色、主视觉文件；男女人数与尺码名单；伴手礼款式偏好与每份预算','r'],
+    ['1/24 投资人晚宴（约 25 人）','抵达日欢迎晚餐三方案选一（韩式定食 ¥400–500／人 · 韩式烤肉待报 · 乐天酒店餐厅 ¥650／位）；开始时间按航班定；方案 1、2 的 25 人包间 12/1 确认','n'],
+    ['车辆调度','大巴 4 辆 + 小车 12 辆按 4 天 × 12 小时预算 ¥291,200；按航班确认各日排班，超时 ¥500／小时另计','n'],
+    ['晚宴花艺','12/1 打样效果确认；约 ¥500／桌；用于哪几场晚宴、桌数','n']];
+  document.getElementById('todoList').innerHTML=t.map(function(x){var c={g:['gold','大会'],r:['red','1/26 下午'],n:['tbd','12/1 新增']}[x[2]];return '<li><b>'+x[0]+'<em class="pill '+c[0]+'">'+c[1]+'</em></b><span>'+x[1]+'</span></li>';}).join('');
+
+  /* ---------- Tabs & toggle ---------- */
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p);});
+  });});
+  var segs=document.querySelectorAll('.seg button');
+  segs.forEach(function(b){b.addEventListener('click',function(){
+    segs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    document.querySelectorAll('.plan').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.plan);});
+  });});
+})();
+</script>
+</body>
+</html>
